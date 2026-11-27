@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Carta dei Vini — Nuova Osteria del Cinema</title>
 <meta name="description" content="La carta dei vini della Nuova Osteria del Cinema: al calice, carta breve e cantina completa.">
-<meta name="theme-color" content="#1e3347">
+<meta name="theme-color" content="#CD1719">
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png?v=oc1">
+<link rel="apple-touch-icon" href="icon.png?v=oc1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Carta dei Vini — Nuova Osteria del Cinema">
 <meta property="og:description" content="Al calice, carta breve e cantina completa.">
 <meta property="og:url" content="https://lagrandissimaosteria.github.io/cinema-carta-vini/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lagrandissimaosteria.github.io/cinema-carta-vini/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-wdth-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -468,10 +471,30 @@ body.has-sel .sel-fab{display:flex}
 @media(min-width:1024px){.modal-close{display:flex}.modal-hero-div{padding-right:120px}.modal-hero-div .alga{right:64px}}
 @media(max-width:380px){.chip{font-size:12px}.chip b{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Nuova Osteria del Cinema: niente marchio Lagrandissima (alga/logo) finche' non c'e' il logo ufficiale */
-.alga{display:none!important}
-.brand-text{display:block;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02;color:var(--carta);font-size:clamp(28px,7vw,44px)}
-.sidebar-brand .brand-text{font-size:clamp(26px,2.4vw,40px)}
+/* ════ NUOVA OSTERIA DEL CINEMA — identità (presentazione brand, nov 2026) ════
+   Palette: Anteo #CD1719 · Acciuga #4B6471 · Mandorla #E4D4B7 · Sale #F3EEE4 · Nerello #663E44.
+   Copertina rosso Anteo con logo in Sale, come nelle applicazioni del brand; la lista
+   si legge su Acciuga scuro (sale in penombra); la scheda vino su Sale con inchiostro.
+   Courier Prime (OFL, in locale) per titoli, etichette e prezzi: l'eco della macchina
+   da scrivere di logo e presentazione. Archivo resta sui nomi dei vini. */
+:root{
+  --anteo:#CD1719;--acciuga:#4B6471;--mandorla:#E4D4B7;--sale:#F3EEE4;--nerello:#663E44;
+  --blu:#2C3D47;--notte:#23313A;--alga:#2C3D47;
+  --carta:#F3EEE4;--carta-2:#E4D4B7;--carta-3:#A9B6BC;
+  --filo:#34474F;--filo-2:#4B6471;
+  --inchiostro:#1D1D1B;--inch-2:#4B6471;--inch-filo:#E4D4B7;
+  --mono:'Courier Prime','Courier New',monospace;
+}
+.alga{aspect-ratio:879/1242}
+.sidebar-col,.mobile-landing{background:var(--anteo)!important;--alga:#B91416;--blu:var(--anteo);--filo-2:rgba(243,238,228,.55);--carta-2:var(--sale);--carta-3:rgba(243,238,228,.82)}
+.mobile-nav-btn:active{background:#B91416!important}
+.sidebar-brand .brand-logo{display:block;width:min(150px,62%);height:auto}
+.mobile-landing-logo{width:auto!important;height:min(30vh,240px)!important;margin:0 auto}
+.brand-sub,.mobile-landing-sub{font-family:var(--mono);font-stretch:100%;font-weight:400;letter-spacing:.14em}
+.grp-l1,.prod-n,.w-formato,.modal-cat,.mnb-l,.btn-view,.sb-acc-title,.w-price,.modal-p-val,.modal-nome,.w-novita,.drawer-hdr{font-family:var(--mono);font-stretch:100%}
+.grp-l1{font-weight:700;letter-spacing:.12em}
+.modal-nome{font-weight:700;letter-spacing:-.02em}
+.w-novita{background:var(--anteo);color:var(--sale)}
 </style>
 </head>
 <body>
@@ -479,7 +502,7 @@ body.has-sel .sel-fab{display:flex}
 <!-- ── COPERTINA MOBILE ── -->
 <div class="mobile-landing" id="mobile-landing">
   <span class="alga" aria-hidden="true"></span>
-  <h1 class="brand-text">Nuova Osteria del Cinema</h1>
+  <h1><img class="mobile-landing-logo" src="logo.svg?v=oc1" alt="Nuova Osteria del Cinema" width="879" height="1474"></h1>
   <p class="mobile-landing-sub">Carta dei vini</p>
   <nav class="mobile-nav-btns" aria-label="Scegli la carta">
     <button class="mobile-nav-btn" onclick="setViewMobile('calice')">
@@ -500,7 +523,7 @@ body.has-sel .sel-fab{display:flex}
 <aside class="sidebar-col">
   <span class="alga" aria-hidden="true"></span>
   <div class="sidebar-brand">
-    <h1 class="brand-text">Nuova Osteria del Cinema</h1>
+    <img class="brand-logo" src="logo.svg?v=oc1" alt="Nuova Osteria del Cinema" width="879" height="1474">
     <p class="brand-sub">Carta dei vini</p>
   </div>
   <nav class="nav-views" aria-label="Scegli la carta">
