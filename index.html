@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Carta dei Vini — Nuova Osteria del Cinema</title>
-<meta name="description" content="La carta dei vini della Nuova Osteria del Cinema: al calice, carta breve e cantina completa.">
+<meta name="description" content="La carta dei vini della Nuova Osteria del Cinema: al calice e cantina completa.">
 <meta name="theme-color" content="#CD1719">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="icon.png?v=oc1">
 <link rel="apple-touch-icon" href="icon.png?v=oc1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Carta dei Vini — Nuova Osteria del Cinema">
-<meta property="og:description" content="Al calice, carta breve e cantina completa.">
+<meta property="og:description" content="Al calice e cantina completa.">
 <meta property="og:url" content="https://lagrandissimaosteria.github.io/cinema-carta-vini/">
 <meta property="og:image" content="https://lagrandissimaosteria.github.io/cinema-carta-vini/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -495,6 +495,23 @@ body.has-sel .sel-fab{display:flex}
 .grp-l1{font-weight:700;letter-spacing:.12em}
 .modal-nome,.sezione-titolo{font-weight:700;letter-spacing:-.02em}
 .w-novita{background:var(--anteo);color:var(--sale)}
+/* Lista su fondo crema (Sale) con inchiostro: la copertina resta rosso Anteo,
+   la scheda vino resta su Sale. I token sono ridefiniti solo per le superfici
+   della lista, così copertina e modali non cambiano. */
+.wine-col,.btn-back-mobile,.filter-drawer,.filter-fab{
+  color-scheme:light;color:var(--carta);
+  --notte:#F3EEE4;--blu:#EBE2D2;--alga:#E4D4B7;
+  --carta:#1D1D1B;--carta-2:#4B6471;--carta-3:#5E6E76;
+  --filo:#E4D4B7;--filo-2:#C9B99B;--fresco:#2F6F8F;
+}
+body{background:var(--sale)}
+.sort-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234B6471' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sort-select option{background:var(--sale);color:var(--inchiostro)}
+.filter-fab{box-shadow:0 6px 18px rgba(29,29,27,.18)}
+@media(max-width:1023px){
+  .sel-fab{background:var(--inchiostro);color:var(--sale);box-shadow:0 6px 18px rgba(29,29,27,.25)}
+  .sel-fab .sel-n{background:var(--sale);color:var(--inchiostro)}
+}
 </style>
 </head>
 <body>
@@ -507,9 +524,6 @@ body.has-sel .sel-fab{display:flex}
   <nav class="mobile-nav-btns" aria-label="Scegli la carta">
     <button class="mobile-nav-btn" onclick="setViewMobile('calice')">
       <span><span class="mnb-l">Al calice</span><span class="mnb-s">Vini disponibili a bicchiere</span></span><span class="mnb-a" aria-hidden="true"></span>
-    </button>
-    <button class="mobile-nav-btn" onclick="setViewMobile('mescita')">
-      <span><span class="mnb-l">Carta breve</span><span class="mnb-s">Per bere bene senza pensarci troppo</span></span><span class="mnb-a" aria-hidden="true"></span>
     </button>
     <button class="mobile-nav-btn" onclick="setViewMobile('cantina')">
       <span><span class="mnb-l">Cantina completa</span><span class="mnb-s">Tutta la selezione, per scegliere con calma</span></span><span class="mnb-a" aria-hidden="true"></span>
@@ -528,7 +542,6 @@ body.has-sel .sel-fab{display:flex}
   </div>
   <nav class="nav-views" aria-label="Scegli la carta">
     <button class="btn-view active" data-view="calice" onclick="setView('calice')">Al calice</button>
-    <button class="btn-view" data-view="mescita" onclick="setView('mescita')">Carta breve</button>
     <button class="btn-view" data-view="cantina" onclick="setView('cantina')">Cantina completa</button>
   </nav>
   <div class="sidebar-filters" id="sidebar-filters">
