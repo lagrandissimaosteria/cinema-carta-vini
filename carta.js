@@ -28,7 +28,7 @@ const CAT_ORDER = ["Spumante","Bianco","Macerato","Rosato","Rosso","Naturale","S
 const CAT_ORDER_ENO = CAT_ORDER.filter(function(c){ return c!=="AltriFormati"&&c!=="Sfuso"; });
 const CAT_LABELS = {
   Rosso:"Rossi", Bianco:"Bianchi", Rosato:"Rosati", Spumante:"Bolle",
-  Naturale:"Naturali", Dolce:"Dolci", Passito:"Passiti", Liquoroso:"Liquorosi",
+  Naturale:"Naturali", Dolce:"Vini dolci", Passito:"Passiti", Liquoroso:"Liquorosi",
   Macerato:"Macerati", Vermouth:"Vermouth e amari", Altro:"Altro", Sfuso:"I quartini", AltriFormati:"Altri Formati"
 };
 const CAT_COLORS = {
@@ -248,7 +248,8 @@ function getCategoryByTipologia(t){
   if(t==="Macerato"||t==="Macerati"||t==="Orange") return "Macerato";
   if(t==="Naturale") return "Naturale";
   if(t==="Dolce"||t==="Vino Dolce") return "Dolce";
-  if(t==="Passito"||t==="Passito rosso") return "Passito";
+  // Passiti e vini dolci in un'unica sezione "Vini dolci" (come sul menù Tebi).
+  if(t==="Passito"||t==="Passito rosso") return "Dolce";
   if(t==="Liquoroso"||t==="Vino Liquoroso"||t==="Ossidativo"||t==="Vino Ossidativo") return "Liquoroso";
   if(t==="Vermouth"||t==="Amaro"||t==="Amari") return "Vermouth";
   return "Altro";
@@ -296,7 +297,10 @@ async function loadWines(){
     // Sfuso (bag-in-box/fusto): sezione propria, venduto a quartino e calice,
     // mai a contenitore intero → niente prezzo bottiglia né badge formato.
     var sfuso=!!w.sfuso;
-    var cat=sfuso?"Sfuso":(fmt!==0.75?"AltriFormati":tipoEno);
+    // Eccezione: i vini dolci restano nella loro sezione anche in mezza bottiglia o 0,50 L
+    // (è il loro formato normale); il formato si vede comunque dal badge accanto al nome.
+    var _dolce=tipoEno==="Dolce"||tipoEno==="Liquoroso";
+    var cat=sfuso?"Sfuso":(fmt!==0.75&&!_dolce?"AltriFormati":tipoEno);
     if(!d[cat]) d[cat]=[];
     var nome=w.nome||w.nomeVino||w.n||"";
     var prod=w.produttore||"";
